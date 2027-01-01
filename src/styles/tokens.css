@@ -1,0 +1,204 @@
+:root {
+  /* Light — crisp alabaster canvas + deep navy icon rail (from reference #1) */
+  --rail-bg: #0c1220;
+  --rail-border: rgba(255, 255, 255, 0.08);
+  --rail-fg: #e2e8f0;
+  --rail-muted: #7c879e;
+  --rail-active: rgba(255, 255, 255, 0.12);
+
+  --surface-deep: #eef1f6;
+  --surface-page: #f5f7fb;
+  --surface-card: #ffffff;
+  --surface-panel: #f8fafe;
+  --surface-raised: #eef2f7;
+  --surface-hover: #e5eaf2;
+
+  --text-strong: #0f172a;
+  --text: #475569;
+  --text-muted: #64748b;
+
+  --line: rgba(15, 23, 42, 0.08);
+  --line-strong: rgba(15, 23, 42, 0.14);
+
+  /* Accent: emerald/lime green from reference images */
+  --accent: #16a34a;
+  --accent-strong: #15803d;
+  --accent-soft: rgba(22, 163, 74, 0.12);
+  --on-accent: #ffffff;
+
+  /* Primary CTA: dark ink or emerald depending on context */
+  --primary-bg: #16a34a;
+  --primary-fg: #ffffff;
+  --primary-hover: #15803d;
+
+  --hero-tint: linear-gradient(145deg, #ecfdf3 0%, #ffffff 68%, #eff6ff 100%);
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+
+  /* Status colors */
+  --good: #16a34a;
+  --warn: #ea580c;
+  --critical: #dc2626;
+  --info: #2563eb;
+
+  /* Entity colors: storage categories (from reference charts) */
+  --entity-docs: #22c55e;
+  --entity-media: #f97316;
+  --entity-archives: #3b82f6;
+  --entity-installers: #8b5cf6;
+  --entity-code: #0ea5e9;
+  --entity-other: #94a3b8;
+
+  /* Typography */
+  --font-ui: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", "Consolas", monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.375rem;
+  --text-hero: 2.25rem;
+
+  /* 4px spacing scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+
+  /* Radii */
+  --radius-tag: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+
+  /* Control heights */
+  --h-compact: 32px;
+  --h-default: 36px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-menu: 200ms;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  /* Dark — charcoal-obsidian shell + vivid lime-green accent (from reference #2) */
+  --rail-bg: #0b0c0e;
+  --rail-border: rgba(255, 255, 255, 0.07);
+  --rail-fg: #f3f4f6;
+  --rail-muted: #7c808c;
+  --rail-active: rgba(92, 216, 54, 0.14);
+
+  --surface-deep: #111215;
+  --surface-page: #151619;
+  --surface-card: #1b1c20;
+  --surface-panel: #212328;
+  --surface-raised: #272930;
+  --surface-hover: #2f323b;
+
+  --text-strong: #f3f4f6;
+  --text: #b7bbc6;
+  --text-muted: #828794;
+
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.13);
+
+  --accent: #5cd836;
+  --accent-strong: #84ea63;
+  --accent-soft: rgba(92, 216, 54, 0.14);
+  --on-accent: #091305;
+
+  /* Primary CTA: vivid lime button with dark ink text (from reference #2) */
+  --primary-bg: #5cd836;
+  --primary-fg: #091305;
+  --primary-hover: #71e64c;
+
+  --hero-tint: linear-gradient(145deg, rgba(92, 216, 54, 0.08) 0%, #1b1c20 65%, rgba(59, 130, 246, 0.06) 100%);
+  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+
+  --good: #5cd836;
+  --warn: #f97316;
+  --critical: #f06268;
+  --info: #5b8af5;
+
+  --entity-docs: #5cd836;
+  --entity-media: #f97316;
+  --entity-archives: #5b8af5;
+  --entity-installers: #9d7bf5;
+  --entity-code: #38bdf8;
+  --entity-other: #717582;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-optical-sizing: auto;
+  font-size: var(--text-base);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+kbd,
+.mono {
+  font-family: var(--font-mono);
+  font-optical-sizing: auto;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+kbd {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--text-strong) 6%, transparent);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  padding: 1px 6px;
+  line-height: 1.4;
+}
+
+.meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

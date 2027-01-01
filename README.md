@@ -12,6 +12,18 @@ Run the downloaded installer to install FileDeck. The installer is not digitally
 
 [View all releases](https://github.com/inui-ai/filedeck-inui/releases)
 
+## Screenshots
+
+Both themes are shown with fictional sample data. No personal files or account details are displayed.
+
+### Dark theme
+
+![FileDeck dark theme](docs/screenshots/filedeck-dark.png)
+
+### Light theme
+
+![FileDeck light theme](docs/screenshots/filedeck-light.png)
+
 ## Features
 
 - Browse local folders, search files, and view folder counts and sizes.
@@ -48,6 +60,8 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+To regenerate the screenshots with sample data, run `npm run build:renderer` followed by `npm exec electron -- scripts/render-previews.cjs`.
 
 ## Windows installer
 

@@ -1,4 +1,5 @@
 import { getLanguage, localizeMessage, t } from '../shared/i18n';
+import { filterFileEntries, type SourceFilter } from '../shared/fileFilters';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -41,7 +42,6 @@ import type {
   SyncTask,
 } from '../shared/types';
 
-type SourceFilter = 'all' | 'local' | 'gdrive' | 'pending';
 const PAGE_SIZE = 40;
 const THEME_STORAGE_KEY = 'filedeck.theme';
 const NAV_STORAGE_KEY = 'filedeck.nav';
@@ -219,6 +219,13 @@ export const App: React.FC = () => {
     // touch items the user can no longer see.
     setSelectedIds(new Set());
   }, [sourceFilter, categoryFilter, inlineQuery]);
+
+  useEffect(() => {
+    // Filters apply to the current folder, not to unrelated locations.
+    setSourceFilter('all');
+    setCategoryFilter('all');
+    setInlineQuery('');
+  }, [activeNav]);
 
   const showToast = useCallback((msg: string) => {
     setNotice(msg);
@@ -534,18 +541,8 @@ export const App: React.FC = () => {
   );
 
   const visibleEntries = useMemo(() => {
-    const cleanInline = inlineQuery.trim().toLowerCase();
-    const filtered = entries.filter((entry) => {
-      if (cleanInline && !entry.name.toLowerCase().includes(cleanInline)) return false;
-      if (sourceFilter === 'local' && entry.source === 'gdrive') return false;
-      if (sourceFilter === 'gdrive' && entry.source === 'local') return false;
-      if (sourceFilter === 'pending' && entry.syncStatus !== 'modified' && entry.syncStatus !== 'local_only') {
-        return false;
-      }
-      if (categoryFilter !== 'all' && !entry.isDirectory && entry.category !== categoryFilter) {
-        return false;
-      }
-      return true;
+    const filtered = filterFileEntries(entries, {
+      query: inlineQuery, source: sourceFilter, category: categoryFilter,
     });
 
     filtered.sort((a, b) => {

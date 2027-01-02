@@ -6,7 +6,7 @@ FileDeck is a Windows desktop file manager and Google Drive sync dashboard built
 
 ## Download
 
-**[Download FileDeck v1.2.0 for Windows x64](https://github.com/inui-ai/filedeck-inui/releases/download/v1.2.0/FileDeck-Setup-1.2.0-x64.exe)**
+**[Download FileDeck v1.2.1 for Windows x64](https://github.com/inui-ai/filedeck-inui/releases/download/v1.2.1/FileDeck-Setup-1.2.1-x64.exe)**
 
 Run the downloaded installer to install FileDeck. The installer is not digitally signed.
 

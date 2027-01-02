@@ -1,6 +1,6 @@
 {
   "name": "filedeck",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Desktop file organizer and Google Drive sync dashboard",
   "license": "MIT",
   "main": "dist-electron/electron/main/index.js",
